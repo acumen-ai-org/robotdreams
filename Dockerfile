@@ -25,6 +25,9 @@
 #     the runtime image is alpine rather than scratch only so operators can
 #     `kubectl exec ... cat <data-dir>/enrollment.token` (the enrollment
 #     token is never printed to logs by design).
+#   - The runtime stage runs `apk upgrade` because the alpine base image
+#     lags Alpine's security fixes, and downstream deploys (Censio's)
+#     refuse an image with a fixable HIGH/CRITICAL CVE.
 #   - The report definition library ships at /reports so a deployment can
 #     start with `--reports /reports` without mounting anything.
 #   - Runs as a non-root user. /data exists and is owned by that user, so
@@ -58,7 +61,8 @@ RUN CGO_ENABLED=0 go build -trimpath \
       -o /dream ./cmd/dream
 
 FROM alpine:3.24
-RUN apk add --no-cache ca-certificates \
+RUN apk upgrade --no-cache \
+ && apk add --no-cache ca-certificates \
  && adduser -D -u 1001 dream \
  && mkdir -p /data && chown 1001:1001 /data
 COPY --from=build /dream /usr/local/bin/dream
