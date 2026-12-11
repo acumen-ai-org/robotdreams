@@ -57,7 +57,7 @@ RUN CGO_ENABLED=0 go build -trimpath \
       -ldflags "-s -w -X main.version=${VERSION}" \
       -o /dream ./cmd/dream
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates \
  && adduser -D -u 1001 dream \
  && mkdir -p /data && chown 1001:1001 /data
