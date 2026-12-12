@@ -6,6 +6,14 @@ from the Conventional Commits merged to `main`; the project adheres to
 1.0. Pre-1.0, only the latest release is supported (see
 [SECURITY.md](SECURITY.md)).
 
+## [0.1.9](https://github.com/acumen-ai-org/robotdreams/compare/v0.1.8...v0.1.9) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update every dependency to its latest release ([#87](https://github.com/acumen-ai-org/robotdreams/issues/87)) ([2b2491c](https://github.com/acumen-ai-org/robotdreams/commit/2b2491c0cd639fc984c640436dee8a6fc782da0e))
+* **deps:** upgrade alpine packages in the runtime image ([#86](https://github.com/acumen-ai-org/robotdreams/issues/86)) ([668ce23](https://github.com/acumen-ai-org/robotdreams/commit/668ce23e5f44a37f1ec49e1a2b519417130a7831))
+
 ## [0.1.8](https://github.com/acumen-ai-org/robotdreams/compare/v0.1.7...v0.1.8) (2026-11-27)
 
 
