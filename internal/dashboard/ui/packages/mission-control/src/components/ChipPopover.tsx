@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { usePortalRoot } from "../state/ThemeContext";
 
 export interface ChipInfo {
   code?: string;
@@ -36,6 +37,7 @@ export function ChipPopover({ info, children, className }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const id = useId();
+  const portalRoot = usePortalRoot();
 
   const cancel = useCallback(() => {
     clearTimeout(timer.current);
@@ -140,7 +142,7 @@ export function ChipPopover({ info, children, className }: Props) {
               )}
             </dl>
           </div>,
-          document.body,
+          portalRoot,
         )}
     </span>
   );

@@ -159,7 +159,7 @@ const LAYERS: Layer[] = [
       },
       {
         name: "ThemeProvider · useTheme · useThemeRoot",
-        what: "Dark or light on <html>, or on a target element so a container carries its own. Uncontrolled it remembers the reader's choice and follows the OS until they make one. Pass theme and onThemeChange and the host owns it instead: the library stores nothing, and the toggle beside the gear becomes a request.",
+        what: "Dark or light on <html>, or, embedded, only on a target element so a container carries its own and the host page is never touched. Uncontrolled it remembers the reader's choice and follows the OS until they make one. Pass theme and onThemeChange and the host owns it instead: the library stores nothing, and the toggle beside the gear becomes a request.",
       },
       {
         name: "LiveProvider · useLive · ShellProvider · useShell · VocabularyProvider · useVocabulary",
