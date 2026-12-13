@@ -39,7 +39,9 @@
 - `LiveProvider` opens the stream once; without one a view reads the frozen `INERT` feed and shows no live decoration rather than an error.
 - `PageControlsProvider` closes its one slide-down panel on route change, Escape and pointer-down outside; closing is cancelling, and the trigger marker keeps the opener's own toggle from reopening it.
 - `registerSlot` throws when two slot hosts (a `Topbar` and a `PageChrome`) register under one provider, because they would silently steal each other's portal target.
-- `ThemeProvider` with a `target` always writes `data-theme` (a dark host page must not be inherited); on the document, dark sets the attribute and light removes it.
+- `ThemeProvider` is embedded whenever `target` is passed, even `null`: it never touches `<html>` (a host such as Censio keeps its own `light|paper|dark` there), renders nothing until the target exists, and always writes `data-theme` on it. Standalone, dark sets the attribute on `<html>` and light removes it.
+- `ThemeProvider` also stamps the scope the `Shell` registers, so scoped selectors match without relying on an ancestor's theme.
+- Popovers portal into `usePortalRoot()` (the registered scope, else the embed target, else `document.body` standalone): a portal outside `.mc-scope` loses every scoped rule and token.
 - `ThemeProvider` follows OS preference changes only while uncontrolled and unchosen; a controlled theme is never written locally so it cannot fight the prop.
 - `useThemeRoot` never throws without a provider because panels render standalone in tests and docs specimens.
 - `VocabularyProvider` merges stored levels over `DEFAULT_LEVELS` so an older stored file cannot shorten the vocabulary; codes (W01, R4, S017) do not follow a rename because they are identity, the word is presentation.
@@ -50,7 +52,7 @@
 
 - Every `style.css` rule carries `.mc-scope`; base element rules double it (`.mc-scope.mc-scope h2`) to outrank component classes, so a class rule on an h2 must double it too or silently lose.
 - `theme.css` is the opt-in palette: every token `style.css` reads is declared on `.mc-scope`, never `:root`; a host leaves it out and maps the same tokens to its own system.
-- Dark is `[data-theme="dark"]` on the scope, an ancestor or a nested override; the dark rules come first so an explicit light on the scope outranks an inherited dark by source order.
+- Dark is `[data-theme="dark"]` on the scope or a nested override. `theme.css` still honours an ancestor's theme for a scope with none of its own, but through `:where()` so it never outranks the scope's own attribute; `style.css` has no ancestor theme selectors at all, and `postcss-mc-scope.js` no longer generates them.
 - `postcss-mc-scope.js` confines vendor sheets (highlight.js) to `.mc-scope`, rewrites `:root`/`html`/`body` to the scope, namespaces `@keyframes` (global by nature), and is idempotent over already-scoped rules.
 - The library build emits one module per source file (a consumer re-splits the lazy views), inlines vendor CSS into `style.css`, and copies `theme.css` out via `emitTheme` so the palette stays opt-in.
 - The app applies the same scope plugin to everything except `app/src/`, because `app.css` is deliberately the document around the scope; `app/vite.config.ts` fails the build if `<!--DREAM_API_BASE-->` goes missing.

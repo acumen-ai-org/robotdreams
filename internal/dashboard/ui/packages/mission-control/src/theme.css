@@ -1,7 +1,7 @@
 /* Mission Control palette: every --token style.css reads, declared on .mc-scope; import it or define the same tokens yourself. */
 
 .mc-scope[data-theme="dark"],
-[data-theme="dark"] .mc-scope,
+:where([data-theme="dark"]) .mc-scope,
 .mc-scope [data-theme="dark"] {
   color-scheme: dark;
   --page: #080a0f;
@@ -51,9 +51,9 @@
   --site-fg: #eef2f6;
 }
 
-.mc-scope,
+:where(.mc-scope),
 .mc-scope[data-theme="light"],
-[data-theme="light"] .mc-scope,
+:where([data-theme="light"]) .mc-scope,
 .mc-scope [data-theme="light"] {
   color-scheme: light;
   --page: #f6f3f8;

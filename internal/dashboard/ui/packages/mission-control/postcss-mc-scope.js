@@ -24,11 +24,7 @@ function scopeSelector(sel) {
   const t = sel.match(/^\[data-theme="(dark|light)"\]\s*(.*)$/);
   if (t) {
     const rest = t[2];
-    return [
-      `[data-theme="${t[1]}"] ${SCOPE} ${rest}`,
-      `${SCOPE}[data-theme="${t[1]}"] ${rest}`,
-      `${SCOPE} [data-theme="${t[1]}"] ${rest}`,
-    ].join(", ");
+    return [`${SCOPE}[data-theme="${t[1]}"] ${rest}`, `${SCOPE} [data-theme="${t[1]}"] ${rest}`].join(", ");
   }
   return SCOPE + " " + sel;
 }

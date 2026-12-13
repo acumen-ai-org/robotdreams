@@ -250,13 +250,20 @@ control plane's origin in the session's `webRequest` handlers.
 
 ## Theming
 
-`ThemeProvider({ target? })`, used automatically by the whole-app entry
-points. With no `target` it sets `data-theme` on `<html>` (dark only;
-light removes it, following `prefers-color-scheme` when nothing is
-stored). With a `target` element it always sets `data-theme` there
-instead, so a container can carry its own theme — pass the element
-wrapping your content (the same one carrying `mc-scope`, below) as
-`themeTarget`.
+`ThemeProvider({ target?, embedded? })`, used automatically by the
+whole-app entry points. With no `target` it themes the page: it sets
+`data-theme` on `<html>` (dark only; light removes it, following
+`prefers-color-scheme` when nothing is stored), and on the scope element
+the `Shell` registers.
+
+Passing `target` at all, even `null`, means embedded (or pass
+`embedded` explicitly). An embedded provider never reads or writes
+`<html>`: it renders nothing until the target exists, then always sets
+`data-theme` on that element, so a container carries its own theme
+whatever the host page does. Pass the element wrapping your content (the
+same one carrying `mc-scope`, below) as `themeTarget`; a ref callback
+into `useState` is enough, because the first render's `null` is waited
+out.
 
 The theme is uncontrolled by default: it remembers the reader's choice
 and follows the OS preference until they make one. Pass `theme` and
@@ -276,16 +283,20 @@ point when nothing is stored. `useTheme()` gives any component
 `theme`, `toggle()`, `setTheme()` and `controlled`.
 
 `theme.css` declares the palette on `.mc-scope` rather than `:root`,
-light by default, with `[data-theme="dark"]` on the scope element, on
-any ancestor, or on any nested element that wants to force a theme for
-its subtree. Dark is declared first so an explicit light on the scope
-element still wins.
+light by default, with `[data-theme="dark"]` on the scope element or on
+any nested element that wants to force a theme for its subtree. An
+ancestor's `data-theme` (a page theming `<html>`) reaches the scope only
+when the scope has none of its own, so a host's theme never overrides an
+embed's.
 
 `useThemeRoot()` returns the element to read resolved tokens from, for
 the consumers that need a colour rather than a class — mermaid,
 chart.js. Because the palette lives on `.mc-scope`, that
 element has to be inside the scope: it is your `themeTarget` when you
-pass one, otherwise the scope element the `Shell` registers.
+pass one, otherwise the scope element the `Shell` registers. Popovers
+portal into the scope too (the `Shell`'s, else your `themeTarget`), so
+they keep its tokens and theme; only the standalone app falls back to
+`document.body`.
 
 ## Storage prefix
 

@@ -12,6 +12,7 @@ export interface MissionControlProvidersProps {
   connection?: Omit<ConnectionProviderProps, "children">;
   router?: Omit<RouterProviderProps, "children">;
   themeTarget?: HTMLElement | null;
+  embedded?: boolean;
   theme?: Theme;
   onThemeChange?: (next: Theme) => void;
   defaultTheme?: Theme;
@@ -24,6 +25,7 @@ export function MissionControlProviders({
   connection,
   router,
   themeTarget,
+  embedded,
   theme,
   onThemeChange,
   defaultTheme,
@@ -36,7 +38,13 @@ export function MissionControlProviders({
     <HashRouterProvider>{children}</HashRouterProvider>
   );
   return (
-    <ThemeProvider target={themeTarget} theme={theme} onThemeChange={onThemeChange} defaultTheme={defaultTheme}>
+    <ThemeProvider
+      target={themeTarget}
+      embedded={embedded}
+      theme={theme}
+      onThemeChange={onThemeChange}
+      defaultTheme={defaultTheme}
+    >
       <VocabularyProvider>
         <ConnectionProvider {...connection}>
           <ShellProvider {...shell}>{live ? <LiveProvider>{routed}</LiveProvider> : routed}</ShellProvider>

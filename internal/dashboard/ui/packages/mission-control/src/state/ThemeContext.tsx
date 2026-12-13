@@ -11,6 +11,7 @@ interface ThemeValue {
   setTheme: (next: Theme) => void;
   controlled: boolean;
   root: HTMLElement;
+  portalRoot: HTMLElement;
   registerScope: (el: HTMLElement | null) => void;
 }
 
@@ -19,6 +20,7 @@ const ThemeContext = createContext<ThemeValue | null>(null);
 export interface ThemeProviderProps {
   children: ReactNode;
   target?: HTMLElement | null;
+  embedded?: boolean;
   theme?: Theme;
   onThemeChange?: (next: Theme) => void;
   defaultTheme?: Theme;
@@ -31,31 +33,38 @@ function initialTheme(fallback?: Theme): Theme {
   return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+function stampPage(theme: Theme) {
+  if (theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+}
+
 export function ThemeProvider({
   children,
   target,
+  embedded: embeddedProp,
   theme: controlledTheme,
   onThemeChange,
   defaultTheme,
 }: ThemeProviderProps) {
+  const embedded = embeddedProp ?? target !== undefined;
   const controlled = controlledTheme !== undefined;
   const [ownTheme, setOwnTheme] = useState<Theme>(() => initialTheme(defaultTheme));
   const [scope, setScope] = useState<HTMLElement | null>(null);
   const theme = controlledTheme ?? ownTheme;
-  const root = target ?? scope ?? document.documentElement;
+  const embedTarget = target ?? null;
   const registerScope = useCallback((el: HTMLElement | null) => setScope(el), []);
 
   useEffect(() => {
-    if (target) {
-      target.setAttribute("data-theme", theme);
-      return;
-    }
-    if (theme === "dark") {
-      document.documentElement.setAttribute("data-theme", "dark");
+    if (embedded) {
+      embedTarget?.setAttribute("data-theme", theme);
     } else {
-      document.documentElement.removeAttribute("data-theme");
+      stampPage(theme);
     }
-  }, [theme, target]);
+    if (scope && scope !== embedTarget) scope.setAttribute("data-theme", theme);
+  }, [theme, embedded, embedTarget, scope]);
 
   useEffect(() => {
     if (controlled || defaultTheme || readStored(LS_THEME)) return;
@@ -78,8 +87,12 @@ export function ThemeProvider({
 
   const toggle = useCallback(() => setTheme(theme === "dark" ? "light" : "dark"), [setTheme, theme]);
 
+  const root = embedded ? embedTarget : (scope ?? document.documentElement);
+  if (!root) return null;
+  const portalRoot = scope ?? (embedded ? root : document.body);
+
   return (
-    <ThemeContext.Provider value={{ theme, toggle, setTheme, controlled, root, registerScope }}>
+    <ThemeContext.Provider value={{ theme, toggle, setTheme, controlled, root, portalRoot, registerScope }}>
       {children}
     </ThemeContext.Provider>
   );
@@ -93,4 +106,8 @@ export function useTheme(): ThemeValue {
 
 export function useThemeRoot(): HTMLElement {
   return useContext(ThemeContext)?.root ?? document.documentElement;
+}
+
+export function usePortalRoot(): HTMLElement {
+  return useContext(ThemeContext)?.portalRoot ?? document.body;
 }
