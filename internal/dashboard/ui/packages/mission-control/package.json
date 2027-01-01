@@ -70,7 +70,7 @@
     "d3-zoom": "^3.0.1",
     "highlight.js": "^11.13.0",
     "marked": "^18.4.5",
-    "mermaid": "^12.4.1",
+    "mermaid": "^13.0.0",
     "react-chartjs-2": "^6.0.2",
     "three": "^0.188.0"
   },
