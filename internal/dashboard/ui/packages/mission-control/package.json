@@ -57,7 +57,7 @@
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
-    "chart.js": "^4.6.3",
+    "chart.js": "^4.6.4",
     "d3-array": "^3.2.5",
     "d3-axis": "^3.0.1",
     "d3-force": "^3.0.1",
@@ -69,7 +69,7 @@
     "d3-time-format": "^4.1.1",
     "d3-zoom": "^3.0.1",
     "highlight.js": "^11.13.0",
-    "marked": "^18.4.2",
+    "marked": "^18.4.5",
     "mermaid": "^12.4.1",
     "react-chartjs-2": "^6.0.2",
     "three": "^0.188.0"
@@ -85,7 +85,7 @@
     "@types/d3-time": "^3.0.4",
     "@types/d3-time-format": "^4.0.3",
     "@types/d3-zoom": "^3.0.9",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }
