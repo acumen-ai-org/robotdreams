@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { select } from "d3-selection";
+import "d3-transition";
 import { usePageControls } from "../state/PageControlsContext";
 import { SearchIcon, XIcon } from "./icons";
 import { zoom as d3zoom, zoomIdentity, type D3ZoomEvent, type ZoomBehavior } from "d3-zoom";
